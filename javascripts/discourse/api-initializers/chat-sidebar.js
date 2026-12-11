@@ -58,8 +58,8 @@ export default apiInitializer((api) => {
         @service chatSidebar;
         @service events;
 
-        didInsertElement() {
-          super.didInsertElement(...arguments);
+        constructor() {
+          super(...arguments);
 
           this.chatSidebar.observe().options({
             stateCallback: this.onChatSidebarState.bind(this),
@@ -68,8 +68,8 @@ export default apiInitializer((api) => {
           this.appEvents.on("chat:toggle-close", this, this.closeSidebarDrawer);
         }
 
-        willDestroyElement() {
-          super.willDestroyElement(...arguments);
+        willDestroy() {
+          super.willDestroy(...arguments);
 
           this.chatSidebar.unobserve();
 

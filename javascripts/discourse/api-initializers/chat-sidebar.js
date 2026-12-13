@@ -58,16 +58,6 @@ export default apiInitializer((api) => {
         @service chatSidebar;
         @service events;
 
-        constructor() {
-          super(...arguments);
-
-          this.chatSidebar.observe().options({
-            stateCallback: this.onChatSidebarState.bind(this),
-          });
-
-          this.appEvents.on("chat:toggle-close", this, this.closeSidebarDrawer);
-        }
-
         willDestroy() {
           super.willDestroy(...arguments);
 
@@ -78,6 +68,16 @@ export default apiInitializer((api) => {
             this,
             this.closeSidebarDrawer
           );
+        }
+
+        _observeBodyInlineSize() {
+          super._observeBodyInlineSize(...arguments);
+
+          this.chatSidebar.observe().options({
+            stateCallback: this.onChatSidebarState.bind(this),
+          });
+
+          this.appEvents.on("chat:toggle-close", this, this.closeSidebarDrawer);
         }
 
         _performCheckSize() {
